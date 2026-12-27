@@ -15,6 +15,12 @@ munin_cron_job: present
 
 munin_max_processes: 12
 
+# Socket of a running rrdcached. Empty: munin writes to the RRD files itself.
+munin_rrdcached_socket: ''
+
+# Other munin.conf directives, one per line.
+munin_extra_options: ''
+
 munin_admin_user: munin
 munin_admin_password: munin
 
