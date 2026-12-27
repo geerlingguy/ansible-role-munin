@@ -43,6 +43,18 @@ Some default locations for Munin-generated files, configurations, logs, etc.
 
 See the official Munin documentation for [munin.conf](http://munin.readthedocs.org/en/latest/reference/munin.conf.html) for more information on these and other optional directives.
 
+    munin_rrdcached_socket: ''
+
+The socket of a running [rrdcached](https://oss.oetiker.ch/rrdtool/doc/rrdcached.en.html), such as `/run/rrdcached.sock`, to write RRD updates in batches. This role does not install or configure rrdcached.
+
+    munin_extra_options: ''
+
+Other `munin.conf` directives, one per line. For example:
+
+    munin_extra_options: |
+      timeout 60
+      contact.nagios.command /usr/bin/send_nsca nagios.example.com -c /etc/nsca.conf
+
     munin_cron_job: present
 
 Determines whether the munin cron job (which runs every 5 minutes) should be active. By setting this to `absent`, you can leave munin installed and configured on your server but effectively disable it. This allows quick enabling or disabling for munin monitoring.

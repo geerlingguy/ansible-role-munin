@@ -69,6 +69,9 @@ max_processes {{ munin_max_processes }}
 # To reduce IO and enable the use of the rrdcached, uncomment it and set it to
 # the location of the socket that rrdcached uses.
 #rrdcached_socket /var/run/rrdcached.sock
+{% if munin_rrdcached_socket %}
+rrdcached_socket {{ munin_rrdcached_socket }}
+{% endif %}
 
 # Drop somejuser@fnord.comm and anotheruser@blibb.comm an email everytime
 # something changes (OK -> WARNING, CRITICAL -> OK, etc)
@@ -88,4 +91,8 @@ contact.{{ contact.name }}.always_send {{ contact.level }}
 # the services must be defined in the Nagios server as well.
 #contact.nagios.command /usr/bin/send_nsca nagios.host.comm -c /etc/nsca.conf
 
+{% if munin_extra_options %}
+{{ munin_extra_options | trim }}
+
+{% endif %}
 # Hosts are defined separately, in {{ munin_includedir }}
